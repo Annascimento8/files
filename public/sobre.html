@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sobre o FeedbackHub — Sistema de Coleta de Feedbacks">
+    <title>Sobre — FeedbackHub</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+
+    <!-- Animated Background Orbs -->
+    <div class="bg-orb bg-orb--1"></div>
+    <div class="bg-orb bg-orb--2"></div>
+    <div class="bg-orb bg-orb--3"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <a href="/" class="navbar__logo">
+            <i class='bx bxs-message-rounded-dots'></i>
+            <span>FeedbackHub</span>
+        </a>
+        <div class="navbar__links">
+            <a href="/" class="navbar__link">
+                <i class='bx bx-home-alt'></i> Início
+            </a>
+            <a href="/feedbacks/lista" class="navbar__link">
+                <i class='bx bx-list-ul'></i> Feedbacks
+            </a>
+            <a href="/sobre" class="navbar__link navbar__link--active">
+                <i class='bx bx-info-circle'></i> Sobre
+            </a>
+        </div>
+    </nav>
+
+    <!-- About Content -->
+    <main class="page-about">
+        <div class="about-card">
+            <h1 class="about-card__title">Sobre o Projeto</h1>
+            <p class="about-card__text">
+                O <strong>FeedbackHub</strong> é um sistema de coleta de feedbacks desenvolvido como projeto acadêmico
+                para a disciplina de Engenharia de Software. O objetivo é demonstrar a construção de uma aplicação web
+                completa utilizando tecnologias modernas do ecossistema JavaScript.
+            </p>
+            <p class="about-card__text">
+                A aplicação permite que usuários enviem suas opiniões de forma rápida e simples. Os feedbacks são
+                armazenados em memória durante a execução do servidor, demonstrando conceitos de CRUD (Create, Read, Delete)
+                e arquitetura cliente-servidor.
+            </p>
+            <p class="about-card__text">
+                Desenvolvido por <strong>Anna Beatriz</strong> — Estudante de Engenharia de Software.
+            </p>
+
+            <div class="about-card__techs">
+                <span class="tech-tag"><i class='bx bxl-nodejs'></i> Node.js</span>
+                <span class="tech-tag"><i class='bx bx-server'></i> Express.js</span>
+                <span class="tech-tag"><i class='bx bxl-html5'></i> HTML5</span>
+                <span class="tech-tag"><i class='bx bxl-css3'></i> CSS3</span>
+                <span class="tech-tag"><i class='bx bxl-javascript'></i> JavaScript</span>
+                <span class="tech-tag"><i class='bx bxl-google'></i> Google Fonts</span>
+            </div>
+        </div>
+
+        <a href="/" class="back-link">
+            <i class='bx bx-left-arrow-alt'></i> Voltar ao Início
+        </a>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer__content">
+            <p>&copy; 2026 FeedbackHub — Anna Beatriz</p>
+            <p class="footer__tech">Desenvolvido com Node.js, Express, HTML5 & CSS3</p>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('navbar--scrolled');
+            } else {
+                navbar.classList.remove('navbar--scrolled');
+            }
+        });
+    </script>
+</body>
+</html>

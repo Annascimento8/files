@@ -1,0 +1,13 @@
+# Dependências
+node_modules/
+
+# Logs
+*.log
+
+# Sistema operacional
+Thumbs.db
+.DS_Store
+
+# IDE
+.vscode/
+.idea/

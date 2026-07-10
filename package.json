@@ -1,0 +1,25 @@
+{
+  "name": "sistema-de-coleta-de-feedbacks",
+  "version": "1.0.0",
+  "description": "Aplicação simples de coleta de feedbacks de alunos desenvolvida com **Node.js** e **Express.js**, sem banco de dados. Os dados são mantidos em memória durante a execução do servidor.",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Annascimento8/Sistema-de-Coleta-de-Feedbacks.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Annascimento8/Sistema-de-Coleta-de-Feedbacks/issues"
+  },
+  "homepage": "https://github.com/Annascimento8/Sistema-de-Coleta-de-Feedbacks#readme",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sistema de Coleta de Feedbacks — Compartilhe sua opinião e ajude a melhorar nossos serviços.">
+    <title>FeedbackHub — Coleta de Feedbacks</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+
+    <!-- Animated Background Orbs -->
+    <div class="bg-orb bg-orb--1"></div>
+    <div class="bg-orb bg-orb--2"></div>
+    <div class="bg-orb bg-orb--3"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <a href="/" class="navbar__logo">
+            <i class='bx bxs-message-rounded-dots'></i>
+            <span>FeedbackHub</span>
+        </a>
+        <div class="navbar__links">
+            <a href="/" class="navbar__link navbar__link--active">
+                <i class='bx bx-home-alt'></i> Início
+            </a>
+            <a href="/feedbacks/lista" class="navbar__link">
+                <i class='bx bx-list-ul'></i> Feedbacks
+            </a>
+            <a href="/sobre" class="navbar__link">
+                <i class='bx bx-info-circle'></i> Sobre
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero__badge animate-fade-in">
+                <i class='bx bxs-star'></i>
+                <span>Sua opinião importa</span>
+            </div>
+            <h1 class="hero__title animate-fade-in-up">
+                Compartilhe seu
+                <span class="hero__title--highlight">Feedback</span>
+            </h1>
+            <p class="hero__subtitle animate-fade-in-up delay-1">
+                Ajude-nos a criar experiências cada vez melhores. Cada opinião conta para a nossa evolução.
+            </p>
+            <div class="hero__stats animate-fade-in-up delay-2">
+                <div class="stat">
+                    <i class='bx bx-message-square-detail'></i>
+                    <span>Rápido & Simples</span>
+                </div>
+                <div class="stat__divider"></div>
+                <div class="stat">
+                    <i class='bx bx-shield-quarter'></i>
+                    <span>Anônimo & Seguro</span>
+                </div>
+                <div class="stat__divider"></div>
+                <div class="stat">
+                    <i class='bx bx-heart'></i>
+                    <span>Valorizamos Você</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Feedback Form Section -->
+        <section class="form-section" id="form-section">
+            <div class="form-card animate-fade-in-up delay-2">
+                <div class="form-card__header">
+                    <div class="form-card__icon">
+                        <i class='bx bx-edit-alt'></i>
+                    </div>
+                    <div>
+                        <h2 class="form-card__title">Enviar Feedback</h2>
+                        <p class="form-card__desc">Preencha os campos abaixo para enviar sua avaliação</p>
+                    </div>
+                </div>
+
+                <form action="/feedbacks/enviar" method="post" class="form" id="feedbackForm">
+                    <div class="form__group">
+                        <label for="nome" class="form__label">
+                            <i class='bx bx-user'></i> Seu Nome
+                        </label>
+                        <input type="text" name="nome" id="nome" class="form__input" placeholder="Digite seu nome..." required>
+                    </div>
+
+                    <div class="form__group">
+                        <label for="comentario" class="form__label">
+                            <i class='bx bx-message-dots'></i> Seu Comentário
+                        </label>
+                        <textarea name="comentario" id="comentario" class="form__textarea" placeholder="Conte-nos o que você achou..." rows="5" required></textarea>
+                    </div>
+
+                    <button type="submit" class="form__btn" id="submitBtn">
+                        <span class="form__btn-text">Enviar Feedback</span>
+                        <i class='bx bx-send'></i>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section animate-fade-in-up delay-3">
+            <div class="cta-card">
+                <i class='bx bx-list-check cta-card__icon'></i>
+                <h3 class="cta-card__title">Ver todos os Feedbacks</h3>
+                <p class="cta-card__desc">Confira o que outras pessoas estão dizendo</p>
+                <a href="/feedbacks/lista" class="cta-card__link">
+                    Acessar Lista <i class='bx bx-right-arrow-alt'></i>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer__content">
+            <p>&copy; 2026 FeedbackHub — Anna Beatriz</p>
+            <p class="footer__tech">Desenvolvido com Node.js, Express, HTML5 & CSS3</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('navbar--scrolled');
+            } else {
+                navbar.classList.remove('navbar--scrolled');
+            }
+        });
+
+        // Button ripple effect
+        const submitBtn = document.getElementById('submitBtn');
+        if (submitBtn) {
+            submitBtn.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                ripple.classList.add('ripple');
+                const rect = this.getBoundingClientRect();
+                ripple.style.left = (e.clientX - rect.left) + 'px';
+                ripple.style.top = (e.clientY - rect.top) + 'px';
+                this.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 600);
+            });
+        }
+
+        // Intersection Observer for scroll animations
+        const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate--visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('[class*="animate-"]').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+
+</body>
+</html>
